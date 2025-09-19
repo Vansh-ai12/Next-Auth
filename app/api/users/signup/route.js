@@ -21,7 +21,7 @@ export async function POST(request) {
 
     const hashedPassword = await bcryptjs.hash(password, salt);
 
-    const newUser = new user({
+    const newUser = new User({
       username,
       email,
       password: hashedPassword,

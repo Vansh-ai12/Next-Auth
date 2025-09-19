@@ -19,11 +19,11 @@ const userSchema = new mongoose.Schema({
         unique: true
     },
     isVerified:{
-        type:bool,
+        type:Boolean,
         default:false,
     },
     isAdmin:{
-        type:bool,
+        type:Boolean,
         default:false,
     },
     forgotPasswordToken : String , 

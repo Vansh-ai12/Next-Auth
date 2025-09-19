@@ -19,12 +19,12 @@ export const sendEmail = async ({ email, emailType, userId }) => {
     }
 
     const transporter = nodemailer.createTransport({
-      host: "smtp.ethereal.email",
-      port: 587,
+      host: "sandbox.smtp.mailtrap.io",
+      port: 2525,
       secure: false, // true for 465, false for other ports
       auth: {
-        user: "maddison53@ethereal.email",
-        pass: "jn7jnAPss4f63QBp6D",
+        user: "ef2cfe2307e54c",
+        pass: "a4f447a667cb2a",
       },
     });
     const mailOptions = {
