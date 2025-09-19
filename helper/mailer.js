@@ -32,14 +32,18 @@ export const sendEmail = async ({ email, emailType, userId }) => {
       to: email,
       subject:
         emailType === "VERIFY" ? "Verify your email" : "Reset your password",
-      html: `<p>Click ‹a href="${process.env.DOMAIN}/
-verifyemail?token=${hashedToken}">here‹/a> to $
-{emailType === "VERIFY" ? "verify your email" :
-"reset your password"}
-or copy and paste the link below in your browser.
-‹br> ${process.env.DOMAIN}/verifyemail?token=$
-{hashedToken}
-</p>`,
+      html: `
+<p>
+  Click <a href="${
+    process.env.DOMAIN
+  }/verifyemail?token=${hashedToken}">here</a> to 
+  ${
+    emailType === "VERIFY" ? "verify your email" : "reset your password"
+  }, or copy and paste the link below in your browser.
+  <br>
+  ${process.env.DOMAIN}/verifyemail?token=${hashedToken}
+</p>
+`,
     };
 
     const mailRes = await transporter.sendMail(mailOptions);
