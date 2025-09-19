@@ -1,0 +1,48 @@
+import mongoose from "mongoose";
+
+
+
+const userSchema = new mongoose.Schema({
+    username:{
+        type:String,
+        required:[true,"Please Provide a username"],
+        unique: true
+    },
+    email:{
+        type:String,
+        required:[true,"Please Provide an email"],
+        unique: true
+    },
+    password:{
+        type:String,
+        required:[true,"Please Provide a password"],
+        unique: true
+    },
+    isVerified:{
+        type:bool,
+        default:false,
+    },
+    isAdmin:{
+        type:bool,
+        default:false,
+    },
+    forgotPasswordToken : String , 
+    forgotPasswordTokenExpiry: Date,
+    verifyToken : String,
+    verifyTokenExpiry : Date, 
+})
+
+
+//To give reference as next works on edge and requires these
+const User =mongoose.models.users|| mongoose.model("users",userSchema);
+
+export default User;
+
+
+
+
+
+
+
+
+
